@@ -1,0 +1,56 @@
+<div class="inventory-container">
+    <div class="card form-card">
+        <h2>Product Inventory</h2>
+        <form (ngSubmit)="submit()" class="inventory-form">
+            <div class="input-group">
+                <input [(ngModel)]="product.productCode" name="code" required placeholder=" " id="code" />
+                <label for="code">Product Code</label>
+            </div>
+
+            <div class="input-group">
+                <input [(ngModel)]="product.productName" name="name" required placeholder=" " id="name" />
+                <label for="name">Product Name</label>
+            </div>
+
+            <div class="input-group">
+                <input [(ngModel)]="product.category" name="category" required placeholder=" " id="cat" />
+                <label for="cat">Category</label>
+            </div>
+
+            <div class="input-group">
+                <input type="number" [(ngModel)]="product.price" name="price" required placeholder=" " id="price" />
+                <label for="price">Price ($)</label>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                {{ editId ? 'Update Product' : 'Add Product' }}
+            </button>
+        </form>
+    </div>
+
+    <div class="card table-card">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of products" class="table-row">
+                    <td><span class="badge">{{ p.productCode }}</span></td>
+                    <td><strong>{{ p.productName }}</strong></td>
+                    <td>{{ p.category }}</td>
+                    <td class="price-cell">${{ p.price }}</td>
+                    <td class="actions">
+                        <button class="btn-edit" (click)="edit(p)">Edit</button>
+                        <button class="btn-delete" (click)="delete(p._id)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
